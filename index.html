@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Guerrero</title>
+<meta name="claude:search" content="Personal portfolio of a computer vision and machine learning student. It opens with a live demo that renders a small 3D scene pixel by pixel and switches between RGB, edges, segmentation, depth, object detection and point cloud views, followed by featured projects with figures, an interactive 3D reconstruction, other projects and contact links. Dark navy design with teal and red accents.">
+<meta name="description" content="Daniel Guerrero: computer vision and machine learning. Adversarial robustness, 3D reconstruction and deep learning projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#0f1a40;--panel:#121d48;--line:#26336a;--ink:#eef1ff;--mut:#a3aedb;--teal:#4fc1c6;--red:#e8452c;--yel:#f7e463;--blue:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+a{color:var(--teal)}a:hover{color:var(--ink)}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:#0b1433ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{color:var(--teal)}
+</style>
+<nav><div class="wrap">
+  <b>Daniel Guerrero</b>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="resume.pdf">Resume</a>
+  <a href="https://github.com/guerrerosuarezdatwit">GitHub</a>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(1200px 600px at 75% 30%,#16236a 0%,var(--bg) 60%);padding-top:clamp(28px,4vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.01em}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--mut);margin:18px 0 26px;max-width:34em}
+.hero .lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:var(--panel)}
+.btn.main{background:var(--teal);color:#06122e;border-color:var(--teal)}
+.btn:hover{border-color:var(--teal);color:var(--ink)}.btn.main:hover{color:#06122e;filter:brightness(1.08)}
+.viewer{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#060c24;box-shadow:0 30px 80px #0008}
+.viewer canvas{display:block;width:100%;aspect-ratio:16/10}
+#scene{image-rendering:pixelated}
+#ov{position:absolute;inset:0;height:100%;pointer-events:none}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.modes button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 15px "Red Hat Text",sans-serif;cursor:pointer}
+.modes #play{margin-left:auto;color:var(--ink);border-color:var(--teal)}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes button:hover{color:var(--ink);border-color:var(--teal)}
+.readout{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:14px;min-height:22px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Daniel Guerrero</h1>
+      <p class="lede">Cybersecurity engineering student at Wentworth Institute of Technology working on <strong>computer vision</strong>: how vision models fail under adversarial inputs, and how much 3D structure a handful of photos can recover.</p>
+      <div class="cta">
+        <a class="btn main" href="#work">See projects</a>
+        <a class="btn" href="resume.pdf">Resume</a>
+        <a class="btn" href="https://github.com/guerrerosuarezdatwit">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/daniel-guerrero-mullix/">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <div class="viewer">
+        <canvas id="scene" width="208" height="130" aria-label="A small 3D scene with spheres, cubes and a robot arm, shown as a machine sees it"></canvas>
+        <canvas id="ov" aria-hidden="true"></canvas>
+      </div>
+      <div class="modes" id="modes" role="group" aria-label="View mode"></div>
+      <div class="readout mono"><span id="read">Hover the scene to read a pixel</span><span>Rendered pixel by pixel in your browser</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.proj{border-top:1px solid var(--line)}
+.proj .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center}
+.proj.flip .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.proj.flip .text{order:2}
+.kicker{color:var(--teal);font-weight:600;font-size:15px;margin:0 0 10px}
+.proj p{color:var(--mut);max-width:36em}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.figs div{border-left:2px solid var(--line);padding-left:12px}
+.figs b{display:block;font:800 clamp(26px,2.6vw,34px)/1.05 "Red Hat Display",sans-serif;color:var(--ink)}
+.figs b em{font-style:normal;color:var(--teal)}
+.figs span{font-size:14px;color:var(--mut);line-height:1.35;display:block;margin-top:6px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.media{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#060c24}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.proj .wrap,.proj.flip .wrap{grid-template-columns:minmax(0,1fr)}.proj.flip .text{order:0}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section id="work" class="band proj">
+  <div class="wrap">
+    <div class="text">
+      <p class="kicker">Deep learning · interpretability</p>
+      <h3>Deep Learning Training &amp; Evaluation Lab</h3>
+      <p>Two convolutional networks trained from scratch on CIFAR-10, and a 3D browser lab that opens them up: every feature map lights up as the network runs on an image you pick, upload or draw. The networks run client-side on a small inference engine I wrote, verified against PyTorch.</p>
+      <div class="figs">
+        <div><b><em>92.56%</em></b><span>test accuracy, ResNet-9 trained from scratch</span></div>
+        <div><b>62%</b><span>fewer test errors than the 80.45% baseline CNN</span></div>
+        <div><b>36 min</b><span>training time on an RTX 4060 laptop GPU</span></div>
+      </div>
+      <div class="links">
+        <a href="https://guerrerosuarezdatwit.github.io/deep-learning-training-lab/">Open the live lab</a>
+        <a href="https://github.com/guerrerosuarezdatwit/deep-learning-training-lab">Code</a>
+      </div>
+    </div>
+    <div>
+      <div class="media"><video src="img/dl-network.mp4" poster="img/dl-network-poster.jpg" autoplay muted loop playsinline aria-label="Every feature map of the network lighting up for one image"></video></div>
+      <p class="cap">Every layer as a stack of activation maps, running live on one CIFAR-10 image.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trip figure{margin:0}
+.trip img{border-radius:10px;width:100%;aspect-ratio:1;object-fit:cover}
+.trip figcaption{font-size:14px;margin-top:8px;color:var(--mut);line-height:1.35}
+.trip figcaption b{color:var(--ink);display:block;font-weight:600}
+.trip .bad b{color:var(--red)}
+.pcbox{margin-top:22px;position:relative}
+#pc{width:100%;aspect-ratio:16/9;display:block;cursor:grab;touch-action:none}
+#pc:active{cursor:grabbing}
+.pctag{position:absolute;left:14px;top:12px;font-size:14px;color:var(--mut);pointer-events:none}
+</style>
+<section class="band proj flip">
+  <div class="wrap">
+    <div class="text">
+      <p class="kicker">Adversarial robustness · 3D vision</p>
+      <h3>Adversarial Vision</h3>
+      <p>A 13-part study of how vision models and reconstructed geometry fail. Attacks on classifiers, detectors and CLIP, then a Structure-from-Motion pipeline built from scratch and a diagnostic of where its geometry breaks.</p>
+      <div class="figs">
+        <div><b><em>1/255</em></b><span>FGSM budget that drops ResNet-18's confidence in the true class to 0.13%</span></div>
+        <div><b>0 of 2</b><span>ResNet-18 attacks (FGSM, PGD) that transferred to ViT-B/16</span></div>
+        <div><b>6 cams</b><span>registered from 12 photos, 386 3D points, local bundle adjustment</span></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/guerrerosuarezdatwit/computer-vision-and-adversarial-machine-learning">Code and notebooks</a>
+      </div>
+    </div>
+    <div>
+      <div class="trip">
+        <figure><img src="img/fgsm_clean.jpg" alt="Original photo of a yellow Labrador"><figcaption><b>Labrador retriever</b>70.7% confidence</figcaption></figure>
+        <figure><img src="img/fgsm_noise.jpg" alt="Adversarial perturbation, amplified to be visible"><figcaption><b>+ perturbation</b>ε = 8/255, amplified to be visible</figcaption></figure>
+        <figure class="bad"><img src="img/fgsm_adv.jpg" alt="The same photo after the attack, visually unchanged"><figcaption><b>Ibizan hound</b>53.2%, same image to a human</figcaption></figure>
+      </div>
+      <div class="media pcbox">
+        <canvas id="pc" aria-label="Interactive 3D point cloud of the sparse reconstruction with the four camera positions"></canvas>
+        <span class="pctag">My sparse reconstruction: 373 points and 4 of the cameras. Drag to rotate.</span>
+      </div>
+      <p class="cap">Photo: "YellowLabradorLooking new.jpg" by Elf, Wikimedia Commons, CC BY-SA 3.0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band proj">
+  <div class="wrap">
+    <div class="text">
+      <p class="kicker">Security × machine learning</p>
+      <h3>Malware Family Clustering</h3>
+      <p>My first machine learning project: can malware families be recovered from static file features alone, without ever showing the algorithm a label? 800 .NET samples from 8 families in EMBER2024, clustered with K-Means and DBSCAN.</p>
+      <div class="figs">
+        <div><b><em>0.26</em></b><span>ARI ± 0.03 over 30 random seeds, the honest headline number</span></div>
+        <div><b>94%</b><span>of Clipbanker samples land in a single cluster</span></div>
+        <div><b>11×</b><span>better ARI after normalizing byte histograms (0.02 → 0.22)</span></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/guerrerosuarezdatwit/malware-clustering">Code and results</a>
+      </div>
+    </div>
+    <div>
+      <div class="media"><img src="img/heatmap.webp" alt="Heatmap of how each of 8 malware families spreads across 12 K-Means clusters" loading="lazy"></div>
+      <p class="cap">Some families separate cleanly (Clipbanker, Ribaj); others, like AgentTesla, spread across nine clusters.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.others{background:var(--bg2);border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h4{margin:0;font:700 20px "Red Hat Display",sans-serif}
+.card p{margin:0;color:var(--mut);font-size:16px;flex:1}
+.card .tags{font-size:14px;color:var(--mut)}
+.card a{font-weight:600}
+</style>
+<section class="band others">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <div class="grid" id="others"></div>
+  </div>
+</section>
+
+<style>
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+#about p{color:var(--mut);max-width:36em}
+#about p strong{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 14px;font-size:15px}
+.tl{display:grid;gap:22px;margin-top:8px}
+.tl div{border-left:2px solid var(--teal);padding-left:16px}
+.tl b{display:block;font:700 18px "Red Hat Display",sans-serif}
+.tl span{color:var(--mut);font-size:15px;display:block}
+@media(max-width:860px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>From security to vision</h2>
+      <p>I came to machine learning through cybersecurity. A malware analysis final project, clustering malware families without labels, was my first ML project. Since then I've moved into computer vision, where I'm most interested in <strong>why models break</strong> and <strong>how geometry can be recovered from images</strong>.</p>
+      <p>I like building the tools that make failures visible: diagnostics, honest evaluations across seeds, and interactive visualizations of what a network or a reconstruction is actually doing.</p>
+      <div class="chips"><span>Adversarial robustness</span><span>3D reconstruction</span><span>Structure from Motion</span><span>Interpretability</span><span>Edge AI</span></div>
+    </div>
+    <div class="tl">
+      <div><b>B.S. Cybersecurity Engineering</b><span>Wentworth Institute of Technology · expected August 2027 · Dean's List</span></div>
+      <div><b>Field Support Engineer Intern, Sciences</b><span>Harvard University · Aug 2026 – Dec 2026</span></div>
+      <div><b>Field Support Engineer Intern, SEAS</b><span>Harvard University · Jan 2026 – Apr 2026</span></div>
+      <div><b>Related coursework</b><span>Computer Vision, Adversarial Robustness, TinyML, Image Processing, Malware Analysis, Applied Cryptography</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--panel);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer h2{max-width:14em}
+footer p{color:var(--mut);margin:12px 0 0}
+footer .cta{margin-top:0}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Open to research and computer vision roles.</h2>
+      <p>guerrerosuarezd@wit.edu</p>
+    </div>
+    <div class="cta">
+      <a class="btn main" href="mailto:guerrerosuarezd@wit.edu">Email me</a>
+      <a class="btn" href="resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/guerrerosuarezdatwit">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/daniel-guerrero-mullix/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- other projects ---------- */
+const others = [
+  {t:"TinyML & Edge AI", d:"Image classification and keyword spotting models deployed on an Arduino Nano 33 BLE Sense with transfer learning: 88.89% and 91.18% test accuracy, plus IMU gesture recognition.", g:"Edge Impulse · TensorFlow Lite · MobileNet"},
+  {t:"Post-Quantum Cryptography Benchmarks", d:"A benchmarking framework comparing ML-KEM-768 with RSA-2048 and ECDH-P256 over 1,000 runs, with statistical analysis and generated plots.", g:"Python · kyber-py", u:"https://github.com/guerrerosuarezdatwit/post-quantum-cryptography"},
+  {t:"HPC Research Lab", d:"Experiments on a virtual Linux cluster with Slurm and Open MPI: cluster setup, parallel programming, distributed computing and performance measurement.", g:"C · Python · Slurm · MPI", u:"https://github.com/guerrerosuarezdatwit/hpc-research-lab"},
+  {t:"Image Processing Lab", d:"Notebooks on the math behind digital images: color channels, histograms, convolution and Gaussian smoothing, implemented in NumPy and compared with OpenCV.", g:"NumPy · OpenCV · scikit-image", u:"https://github.com/guerrerosuarezdatwit/image-processing-lab"},
+];
+$("#others").innerHTML = others.map(o => `<div class="card"><h4>${esc(o.t)}</h4><p>${esc(o.d)}</p><span class="tags">${esc(o.g)}</span>${o.u ? `<a href="${esc(o.u)}">Code</a>` : ""}</div>`).join("");
+
+/* ---------- hero: a tiny ray tracer with machine-vision views ---------- */
+const W = 208, H = 130, N = W * H;
+const cv = $("#scene"), cx = cv.getContext("2d"), img = cx.createImageData(W, H);
+const ov = $("#ov"), ox = ov.getContext("2d");
+const rgb = new Float32Array(N * 3), dep = new Float32Array(N), ids = new Uint8Array(N), pos = new Float32Array(N * 3), lum = new Float32Array(N);
+const CLS = {1: "floor", 2: "sphere", 3: "sphere", 4: "cube", 5: "robot arm", 6: "cube"};
+const SEG = {0: [11, 20, 51], 1: [38, 52, 120], sphere: [255, 107, 129], cube: [79, 193, 198], "robot arm": [247, 228, 99]};
+const MODES = [["rgb", "RGB"], ["edges", "Edges"], ["seg", "Segmentation"], ["depth", "Depth"], ["det", "Detection"], ["neurons", "Neurons"], ["cloud", "Point cloud"]];
+let mode = "rgb", auto = true, last = 0, visible = true, playing = !still, tSim = 2, tPrev = performance.now();
+
+const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const L = norm([-0.5, 1, 0.35]);
+
+function box(c, h, u, col, id) { return {k: 1, c, h, u, col, id}; }
+function rotY(a) { const s = Math.sin(a), co = Math.cos(a); return [[co, 0, -s], [0, 1, 0], [s, 0, co]]; }
+function link(A, B, th, col, id) {
+  const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], len = Math.hypot(...d), uy = norm(d);
+  const ref = Math.abs(uy[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], ux = norm(cross(uy, ref)), uz = cross(ux, uy);
+  return box([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], [th, len / 2, th], [ux, uy, uz], col, id);
+}
+const sph = (c, r, col, id) => ({k: 0, c, r, col, id});
+
+function scene(t) {
+  const o = [
+    sph([-1.5, 0.62, 0.7], 0.62, hex("#e8452c"), 2),
+    sph([0.15, 0.34, 1.55], 0.34, hex("#f7e463"), 3),
+    box([-0.3, 0.5, -1.0], [0.5, 0.5, 0.5], rotY(0.5), hex("#4fc1c6"), 4),
+    box([-2.4, 0.3, -1.3], [0.3, 0.3, 0.3], rotY(1.1), hex("#5b6ef0"), 6),
+  ];
+  const b = [1.55, 0, -0.1], yaw = 2.4 + 0.6 * Math.sin(t * 0.5), p1 = 0.95 + 0.25 * Math.sin(t * 0.8), p2 = p1 - 1.7 - 0.3 * Math.sin(t * 0.8 + 1);
+  const S = [b[0], 0.45, b[2]];
+  const E = [S[0] + 1.25 * Math.cos(p1) * Math.cos(yaw), S[1] + 1.25 * Math.sin(p1), S[2] + 1.25 * Math.cos(p1) * Math.sin(yaw)];
+  const Wr = [E[0] + 1.0 * Math.cos(p2) * Math.cos(yaw), E[1] + 1.0 * Math.sin(p2), E[2] + 1.0 * Math.cos(p2) * Math.sin(yaw)];
+  const G = [Wr[0] + 0.22 * Math.cos(p2) * Math.cos(yaw), Wr[1] + 0.22 * Math.sin(p2), Wr[2] + 0.22 * Math.cos(p2) * Math.sin(yaw)];
+  const lc = hex("#d7defa"), jc = hex("#3b4fd8");
+  o.push(box([b[0], 0.15, b[2]], [0.42, 0.15, 0.42], rotY(yaw), jc, 5), sph(S, 0.22, jc, 5), link(S, E, 0.12, lc, 5), sph(E, 0.17, jc, 5), link(E, Wr, 0.1, lc, 5), sph(Wr, 0.13, jc, 5), link(Wr, G, 0.16, lc, 5));
+  return o;
+}
+
+let hT, hO, hN = [0, 0, 0];
+function hit(ox_, oy, oz, dx, dy, dz, objs, any) {
+  hT = 1e9; hO = null;
+  for (const s of objs) {
+    if (s.k === 0) {
+      const px = ox_ - s.c[0], py = oy - s.c[1], pz = oz - s.c[2];
+      const b = px * dx + py * dy + pz * dz, c = px * px + py * py + pz * pz - s.r * s.r, h = b * b - c;
+      if (h < 0) continue;
+      let t = -b - Math.sqrt(h);
+      if (t < 1e-3) t = -b + Math.sqrt(h);
+      if (t > 1e-3 && t < hT) { if (any) return true; hT = t; hO = s; hN = [(px + dx * t) / s.r, (py + dy * t) / s.r, (pz + dz * t) / s.r]; }
+    } else {
+      const px = ox_ - s.c[0], py = oy - s.c[1], pz = oz - s.c[2];
+      let tn = -1e9, tf = 1e9, ax = -1, sg = 1, ok = true;
+      for (let i = 0; i < 3; i++) {
+        const u = s.u[i], o = px * u[0] + py * u[1] + pz * u[2], d = dx * u[0] + dy * u[1] + dz * u[2], h = s.h[i];
+        if (Math.abs(d) < 1e-9) { if (Math.abs(o) > h) { ok = false; break; } continue; }
+        let t1 = (-h - o) / d, t2 = (h - o) / d, s1 = -1;
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; s1 = 1; }
+        if (t1 > tn) { tn = t1; ax = i; sg = s1; }
+        if (t2 < tf) tf = t2;
+        if (tn > tf) { ok = false; break; }
+      }
+      if (!ok || tf < 1e-3) continue;
+      const t = tn > 1e-3 ? tn : tf;
+      if (t < hT) { if (any) return true; hT = t; hO = s; const u = s.u[ax]; hN = [u[0] * sg, u[1] * sg, u[2] * sg]; }
+    }
+  }
+  return !any && hO !== null;
+}
+
+let cam = {};
+function render(t) {
+  const objs = scene(t), a = 0.6 + t * 0.12, R = 6.1;
+  const P = [R * Math.sin(a), 2.7, R * Math.cos(a)], T = [-0.3, 0.55, 0.1];
+  const f = norm([T[0] - P[0], T[1] - P[1], T[2] - P[2]]), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
+  const ty = Math.tan(0.42), tx = ty * W / H;
+  cam = {P, f, r, u, tx, ty};
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, sx = (2 * (x + 0.5) / W - 1) * tx, sy = (1 - 2 * (y + 0.5) / H) * ty;
+    const d = norm([f[0] + sx * r[0] + sy * u[0], f[1] + sx * r[1] + sy * u[1], f[2] + sx * r[2] + sy * u[2]]);
+    let t_ = 1e9, id = 0, n = [0, 1, 0], col;
+    if (hit(P[0], P[1], P[2], d[0], d[1], d[2], objs, false)) { t_ = hT; id = hO.id; n = hN; col = hO.col; }
+    if (d[1] < 0) {
+      const tp = -P[1] / d[1], qx = P[0] + d[0] * tp, qz = P[2] + d[2] * tp;
+      if (tp < t_ && Math.abs(qx) < 5.5 && Math.abs(qz) < 5.5) {
+        t_ = tp; id = 1; n = [0, 1, 0];
+        col = ((Math.floor(qx) + Math.floor(qz)) & 1) ? [0.16, 0.22, 0.48] : [0.12, 0.17, 0.4];
+      }
+    }
+    const k = i * 3;
+    if (!id) {
+      const g = 0.5 + 0.5 * sy / ty;
+      rgb[k] = 0.04 + 0.05 * g; rgb[k + 1] = 0.07 + 0.08 * g; rgb[k + 2] = 0.18 + 0.2 * g;
+      dep[i] = 0; ids[i] = 0;
+    } else {
+      const hx = P[0] + d[0] * t_, hy = P[1] + d[1] * t_, hz = P[2] + d[2] * t_;
+      const dif = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+      const sh = dif > 0 && hit(hx + n[0] * 2e-3, hy + n[1] * 2e-3, hz + n[2] * 2e-3, L[0], L[1], L[2], objs, true) ? 0.25 : 1;
+      let spec = 0;
+      if (id !== 1) { const hv = norm([L[0] - d[0], L[1] - d[1], L[2] - d[2]]); spec = Math.pow(Math.max(0, n[0] * hv[0] + n[1] * hv[1] + n[2] * hv[2]), 40) * sh * 0.5; }
+      const lit = 0.24 + 0.76 * dif * sh;
+      rgb[k] = col[0] * lit + spec; rgb[k + 1] = col[1] * lit + spec; rgb[k + 2] = col[2] * lit + spec;
+      dep[i] = t_ * (d[0] * f[0] + d[1] * f[1] + d[2] * f[2]); ids[i] = id;
+      pos[k] = hx; pos[k + 1] = hy; pos[k + 2] = hz;
+    }
+    lum[i] = 0.3 * rgb[k] + 0.59 * rgb[k + 1] + 0.11 * rgb[k + 2];
+  }
+}
+
+const turbo = t => [
+  0.13572138 + t * (4.6153926 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943)))),
+  0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604)))),
+  0.1066733 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))))];
+const DN = 3, DF = 10;
+
+function paint() {
+  const p = img.data;
+  for (let i = 0; i < N; i++) {
+    const k = i * 3, q = i * 4, id = ids[i];
+    let c;
+    if (mode === "rgb" || mode === "cloud" || mode === "neurons") c = [rgb[k], rgb[k + 1], rgb[k + 2]];
+    else if (mode === "det") c = [rgb[k] * 0.55, rgb[k + 1] * 0.55, rgb[k + 2] * 0.55];
+    else if (mode === "seg") { const s = SEG[CLS[id]] || SEG[id] || SEG[0]; c = [s[0] / 255, s[1] / 255, s[2] / 255]; }
+    else if (mode === "depth") c = id ? turbo(Math.min(1, Math.max(0, 1 - (dep[i] - DN) / (DF - DN))) * 0.9 + 0.05) : [0.02, 0.03, 0.08];
+    else {
+      const x = i % W, y = (i / W) | 0;
+      if (x === 0 || y === 0 || x === W - 1 || y === H - 1) c = [0, 0, 0];
+      else {
+        const l = j => lum[j];
+        const gx = l(i - W + 1) + 2 * l(i + 1) + l(i + W + 1) - l(i - W - 1) - 2 * l(i - 1) - l(i + W - 1);
+        const gy = l(i + W - 1) + 2 * l(i + W) + l(i + W + 1) - l(i - W - 1) - 2 * l(i - W) - l(i - W + 1);
+        const g = Math.min(1, Math.hypot(gx, gy) * 2.2);
+        c = [0.03 + g * 0.4, 0.05 + g * 0.8, 0.12 + g * 0.82];
+      }
+    }
+    p[q] = Math.min(255, c[0] * 255); p[q + 1] = Math.min(255, c[1] * 255); p[q + 2] = Math.min(255, c[2] * 255); p[q + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+}
+
+let ovW = 0, ovH = 0, dpr = 1;
+const ovRO = new ResizeObserver(() => { dpr = Math.min(2, devicePixelRatio || 1); ovW = ov.clientWidth; ovH = ov.clientHeight; ov.width = ovW * dpr; ov.height = ovH * dpr; draw(true); });
+ovRO.observe(ov);
+
+function label(text, x, y, color) {
+  ox.font = `600 ${13 * dpr}px "Red Hat Text", sans-serif`;
+  const w = ox.measureText(text).width + 12 * dpr, h = 20 * dpr;
+  ox.fillStyle = color; ox.fillRect(x, y - h, w, h);
+  ox.fillStyle = "#06122e"; ox.fillText(text, x + 6 * dpr, y - 6 * dpr);
+}
+
+function overlay(t) {
+  ox.clearRect(0, 0, ov.width, ov.height);
+  const sx = ov.width / W, sy = ov.height / H;
+  if (mode === "det") {
+    const bb = {};
+    for (let i = 0; i < N; i++) {
+      const id = ids[i]; if (id < 2) continue;
+      const x = i % W, y = (i / W) | 0, b = bb[id] || (bb[id] = [W, H, 0, 0, 0]);
+      b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); b[4]++;
+    }
+    const colors = {sphere: "#ff6b81", cube: "#4fc1c6", "robot arm": "#f7e463"};
+    for (const id in bb) {
+      const b = bb[id]; if (b[4] < 10) continue;
+      const c = colors[CLS[id]];
+      ox.strokeStyle = c; ox.lineWidth = 2 * dpr;
+      ox.strokeRect(b[0] * sx, b[1] * sy, (b[2] - b[0] + 1) * sx, (b[3] - b[1] + 1) * sy);
+      label(CLS[id], b[0] * sx, Math.max(20 * dpr, b[1] * sy), c);
+    }
+  } else if (mode === "depth") {
+    const w = Math.min(220 * dpr, ov.width * 0.4), x0 = 14 * dpr, y0 = ov.height - 26 * dpr;
+    for (let i = 0; i < w; i++) { const c = turbo(0.95 - 0.9 * i / w); ox.fillStyle = `rgb(${c.map(v => Math.max(0, Math.min(255, v * 255)) | 0)})`; ox.fillRect(x0 + i, y0, 1, 10 * dpr); }
+    ox.font = `500 ${13 * dpr}px "Red Hat Text", sans-serif`; ox.fillStyle = "#eef1ff";
+    ox.fillText("near", x0, y0 - 6 * dpr); const tw = ox.measureText("far").width; ox.fillText("far", x0 + w - tw, y0 - 6 * dpr);
+  } else if (mode === "neurons") {
+    neurons();
+  } else if (mode === "cloud") {
+    ox.fillStyle = "#060c24"; ox.fillRect(0, 0, ov.width, ov.height);
+    const b = 0.6 + t * 0.12 + 0.9 + 0.4 * Math.sin(t * 0.4), R = 7.5;
+    const P = [R * Math.sin(b), 3.6, R * Math.cos(b)], T = [-0.2, 0.6, 0];
+    const f = norm([T[0] - P[0], T[1] - P[1], T[2] - P[2]]), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
+    const fl = ov.height / (2 * Math.tan(0.45)), cxp = ov.width / 2, cyp = ov.height / 2;
+    const proj = (x, y, z) => { const dx = x - P[0], dy = y - P[1], dz = z - P[2], zc = dx * f[0] + dy * f[1] + dz * f[2]; return zc > 0.1 ? [cxp + fl * (dx * r[0] + dy * r[1] + dz * r[2]) / zc, cyp - fl * (dx * u[0] + dy * u[1] + dz * u[2]) / zc, zc] : null; };
+    const im = ox.getImageData(0, 0, ov.width, ov.height), q = im.data, ow = ov.width, oh = ov.height, sz = Math.max(2, Math.round(dpr * 2.4));
+    for (let i = 0; i < N; i += 1) {
+      if (!ids[i]) continue;
+      const k = i * 3, pr = proj(pos[k], pos[k + 1], pos[k + 2]); if (!pr) continue;
+      const px = pr[0] | 0, py = pr[1] | 0, bright = ids[i] === 1 ? 0.7 : 1.4;
+      for (let yy = 0; yy < sz; yy++) for (let xx = 0; xx < sz; xx++) {
+        const X = px + xx, Y = py + yy; if (X < 0 || Y < 0 || X >= ow || Y >= oh) continue;
+        const o = (Y * ow + X) * 4; q[o] = Math.min(255, rgb[k] * 255 * bright); q[o + 1] = Math.min(255, rgb[k + 1] * 255 * bright); q[o + 2] = Math.min(255, rgb[k + 2] * 255 * bright + 20);
+      }
+    }
+    ox.putImageData(im, 0, 0);
+    const C = cam, d = 0.9, cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, c]) => [C.P[0] + d * (C.f[0] + a * C.tx * C.r[0] + c * C.ty * C.u[0]), C.P[1] + d * (C.f[1] + a * C.tx * C.r[1] + c * C.ty * C.u[1]), C.P[2] + d * (C.f[2] + a * C.tx * C.r[2] + c * C.ty * C.u[2])]);
+    const p0 = proj(...C.P), pc = cs.map(c => proj(...c));
+    if (p0 && pc.every(Boolean)) {
+      ox.strokeStyle = "#f7e463"; ox.lineWidth = 1.5 * dpr; ox.beginPath();
+      pc.forEach((p, j) => { ox.moveTo(p0[0], p0[1]); ox.lineTo(p[0], p[1]); const nx = pc[(j + 1) % 4]; ox.moveTo(p[0], p[1]); ox.lineTo(nx[0], nx[1]); });
+      ox.stroke(); label("camera", p0[0] + 6 * dpr, p0[1] - 4 * dpr, "#f7e463");
+    }
+  }
+  const names = {rgb: "RGB image", edges: "Sobel edges", seg: "Semantic segmentation", depth: "Depth map", det: "Object detection", neurons: "Artificial neurons", cloud: "Depth unprojected to a 3D point cloud"};
+  ox.font = `600 ${14 * dpr}px "Red Hat Text", sans-serif`; ox.fillStyle = "#eef1ffcc";
+  const tw = ox.measureText(names[mode]).width; ox.fillText(names[mode], ov.width - tw - 14 * dpr, 24 * dpr);
+}
+
+const fm = [0, 1, 2, 3].map(() => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; });
+const FM = [["vertical edges", [79, 193, 198]], ["horizontal edges", [91, 110, 240]], ["red channel", [232, 69, 44]], ["object nearness", [247, 228, 99]]];
+function neurons() {
+  const w = ov.width, h = ov.height;
+  ox.fillStyle = "#060c24"; ox.fillRect(0, 0, w, h);
+  const maps = [new Float32Array(N), new Float32Array(N), new Float32Array(N), new Float32Array(N)];
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x, l = j => lum[j], k = i * 3;
+    maps[0][i] = Math.min(1, 2.5 * Math.abs(l(i - W + 1) + 2 * l(i + 1) + l(i + W + 1) - l(i - W - 1) - 2 * l(i - 1) - l(i + W - 1)));
+    maps[1][i] = Math.min(1, 2.5 * Math.abs(l(i + W - 1) + 2 * l(i + W) + l(i + W + 1) - l(i - W - 1) - 2 * l(i - W) - l(i - W + 1)));
+    maps[2][i] = Math.min(1, Math.max(0, 2.2 * (rgb[k] - (rgb[k + 1] + rgb[k + 2]) / 2)));
+    maps[3][i] = ids[i] > 1 ? Math.min(1, Math.max(0, 1 - (dep[i] - DN) / (DF - DN))) : 0;
+  }
+  const pad = 22 * dpr, colW = (w - pad * 2) / 4, thumbW = colW * 0.92, thumbH = thumbW * H / W;
+  const inX = pad, inY = h / 2 - thumbH / 2;
+  ox.imageSmoothingEnabled = false; ox.drawImage(cv, inX, inY, thumbW, thumbH);
+  ox.font = `600 ${12 * dpr}px "Red Hat Text", sans-serif`; ox.fillStyle = "#a3aedb";
+  ox.fillText("input frame", inX, inY - 8 * dpr);
+  const mapW = colW * 0.8, mapH = Math.min(mapW * H / W, (h - pad * 3 - 48 * dpr) / 4), gap = (h - pad * 3 - mapH * 4) / 3, mx = pad + colW * 1.15;
+  const units = [], ux = pad + colW * 2.55, uGap = (h - pad * 2) / 8;
+  maps.forEach((m, j) => {
+    const c = fm[j], g = c.getContext("2d"), id = g.createImageData(W, H), col = FM[j][1];
+    for (let i = 0; i < N; i++) { const v = m[i], q = i * 4; id.data[q] = 6 + v * col[0]; id.data[q + 1] = 12 + v * col[1]; id.data[q + 2] = 36 + v * col[2]; id.data[q + 3] = 255; }
+    g.putImageData(id, 0, 0);
+    const my = pad + j * (mapH + gap);
+    ox.drawImage(c, mx, my, mapW, mapH);
+    ox.strokeStyle = "#26336a"; ox.lineWidth = dpr; ox.strokeRect(mx, my, mapW, mapH);
+    ox.fillStyle = "#a3aedb"; ox.fillText(FM[j][0], mx, my - 4 * dpr);
+    ox.strokeStyle = "#3b4fd8"; ox.beginPath(); ox.moveTo(inX + thumbW, inY + thumbH / 2); ox.lineTo(mx, my + mapH / 2); ox.stroke();
+    for (let half = 0; half < 2; half++) {
+      let sum = 0, n = 0;
+      for (let y = 0; y < H; y++) for (let x = half * W / 2; x < (half + 1) * W / 2; x++) { sum += m[y * W + x]; n++; }
+      units.push({v: sum / n, j, y: pad + uGap * (j * 2 + half + 0.5), my: my + mapH / 2, half});
+    }
+  });
+  const GAIN = [6, 6, 30, 8], r = Math.min(16 * dpr, uGap * 0.36);
+  for (const u of units) {
+    const a = Math.min(1, u.v * GAIN[u.j]), col = FM[u.j][1];
+    ox.strokeStyle = `rgba(${col.join(",")},${0.15 + 0.85 * a})`; ox.lineWidth = (0.6 + 3 * a) * dpr;
+    ox.beginPath(); ox.moveTo(mx + mapW, u.my); ox.lineTo(ux - r, u.y); ox.stroke();
+  }
+  for (const u of units) {
+    const a = Math.min(1, u.v * GAIN[u.j]), col = FM[u.j][1];
+    ox.fillStyle = `rgb(${col.map(c => 10 + c * a | 0).join(",")})`; ox.strokeStyle = "#eef1ff55"; ox.lineWidth = dpr;
+    ox.beginPath(); ox.arc(ux, u.y, r, 0, 7); ox.fill(); ox.stroke();
+    ox.fillStyle = "#eef1ff"; ox.fillText(`${u.half ? "right" : "left"} ${a.toFixed(2)}`, ux + r + 8 * dpr, u.y + 4 * dpr);
+  }
+  ox.fillStyle = "#a3aedb"; ox.fillText("3×3 filters → feature maps → pooled units (left / right half)", pad, h - 8 * dpr);
+}
+
+function draw(force) {
+  const now = performance.now(), t = tSim;
+  if (!force && now - last < 40) return;
+  last = now;
+  render(t); paint(); overlay(t);
+}
+
+const mb = $("#modes");
+mb.innerHTML = MODES.map(([k, n]) => `<button type="button" id="m-${k}" data-m="${k}" aria-pressed="${k === mode}">${n}</button>`).join("") + `<button type="button" id="play">${playing ? "Pause" : "Play animation"}</button>`;
+const setMode = m => { mode = m; mb.querySelectorAll("button[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); draw(true); };
+mb.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "play") { playing = !playing; b.textContent = playing ? "Pause" : "Play animation"; tPrev = performance.now(); return; }
+  auto = false; setMode(b.dataset.m);
+});
+setInterval(() => { if (auto && visible && playing) { const i = MODES.findIndex(m => m[0] === mode); setMode(MODES[(i + 1) % MODES.length][0]); } }, 3800);
+
+const read = $("#read");
+cv.parentElement.addEventListener("mousemove", e => {
+  const rc = cv.getBoundingClientRect(), x = Math.floor((e.clientX - rc.left) / rc.width * W), y = Math.floor((e.clientY - rc.top) / rc.height * H);
+  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  const i = y * W + x, k = i * 3, c = [rgb[k], rgb[k + 1], rgb[k + 2]].map(v => Math.min(255, v * 255) | 0);
+  read.textContent = `px (${x}, ${y})  rgb(${c.join(", ")})  ${ids[i] ? `depth ${dep[i].toFixed(2)} m  ${CLS[ids[i]]}` : "sky"}`;
+});
+cv.parentElement.addEventListener("mouseleave", () => { read.textContent = "Hover the scene to read a pixel"; });
+
+const heroIO = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+heroIO.observe(cv);
+const loop = () => {
+  const now = performance.now();
+  if (playing && visible && !document.hidden) { tSim += Math.min(0.1, (now - tPrev) / 1000); draw(false); }
+  tPrev = now; requestAnimationFrame(loop);
+};
+draw(true);
+requestAnimationFrame(loop);
+
+/* ---------- interactive sparse reconstruction ---------- */
+const pc = $("#pc"), pcx = pc.getContext("2d");
+let pts = [], cams = [], yaw = 1.2, pitch = 0.2, drag = null, pcVisible = false, pcW = 0, pcH = 0, pcDpr = 1;
+const pcRO = new ResizeObserver(() => { pcDpr = Math.min(2, devicePixelRatio || 1); pcW = pc.clientWidth; pcH = pc.clientHeight; pc.width = pcW * pcDpr; pc.height = pcH * pcDpr; drawPC(); });
+pcRO.observe(pc);
+let ctr = [0, 0, 0], ext = 1;
+function drawPC() {
+  if (!pts.length || !pc.width) return;
+  const g = pcx, w = pc.width, h = pc.height;
+  g.fillStyle = "#060c24"; g.fillRect(0, 0, w, h);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), s = Math.min(w, h) * 0.78 / ext, D = ext * 2.2;
+  const tf = ([x, y, z]) => { x -= ctr[0]; y = -(y - ctr[1]); z -= ctr[2]; const x1 = cy * x + sy * z, z1 = -sy * x + cy * z, y1 = cp * y - sp * z1, z2 = sp * y + cp * z1, k = D / (D + z2); return [w / 2 + x1 * s * k, h / 2 - y1 * s * k, z2, k]; };
+  const P = pts.map(p => [tf(p), p]).sort((a, b) => b[0][2] - a[0][2]);
+  for (const [[x, y, , k], p] of P) {
+    const b = 1.5;
+    g.fillStyle = `rgb(${Math.min(255, p[3] * b + 25) | 0},${Math.min(255, p[4] * b + 25) | 0},${Math.min(255, p[5] * b + 35) | 0})`;
+    const r = Math.max(2, 3.6 * k) * pcDpr; g.fillRect(x - r / 2, y - r / 2, r, r);
+  }
+  g.lineWidth = 1.5 * pcDpr; g.font = `600 ${13 * pcDpr}px "Red Hat Text", sans-serif`;
+  for (const c of cams) {
+    const Rm = c.R, C = c.C, d = 0.5, corners = [[-1, -0.75], [1, -0.75], [1, 0.75], [-1, 0.75]].map(([a, b]) => {
+      const lc = [a * d * 0.7, b * d * 0.7, d];
+      return [C[0] + Rm[0][0] * lc[0] + Rm[1][0] * lc[1] + Rm[2][0] * lc[2], C[1] + Rm[0][1] * lc[0] + Rm[1][1] * lc[1] + Rm[2][1] * lc[2], C[2] + Rm[0][2] * lc[0] + Rm[1][2] * lc[1] + Rm[2][2] * lc[2]];
+    });
+    const o = tf(C), q = corners.map(tf);
+    g.strokeStyle = "#f7e463"; g.beginPath();
+    q.forEach((p, j) => { g.moveTo(o[0], o[1]); g.lineTo(p[0], p[1]); const n = q[(j + 1) % 4]; g.moveTo(p[0], p[1]); g.lineTo(n[0], n[1]); });
+    g.stroke(); if (c === cams[0]) { g.fillStyle = "#f7e463"; g.fillText(`cameras ${cams.map(k => String(k.id).padStart(2, "0")).join(", ")}`, o[0] - 20 * pcDpr, o[1] - 18 * pcDpr); }
+  }
+}
+pc.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; pc.setPointerCapture(e.pointerId); });
+pc.addEventListener("pointermove", e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.008; pitch = Math.max(-1.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * 0.006)); drawPC(); });
+pc.addEventListener("pointerup", () => { drag = null; });
+const pcIO = new IntersectionObserver(es => { pcVisible = es[0].isIntersecting; });
+pcIO.observe(pc);
+const spin = () => { if (pcVisible && !drag && !still && !document.hidden) { yaw += 0.004; drawPC(); } requestAnimationFrame(spin); };
+fetch("recon.json").then(r => r.json()).then(d => {
+  pts = d.pts; cams = d.cams;
+  const all = pts.map(p => p.slice(0, 3)).concat(cams.map(c => c.C));
+  const lo = [0, 1, 2].map(i => Math.min(...all.map(p => p[i]))), hi = [0, 1, 2].map(i => Math.max(...all.map(p => p[i])));
+  ctr = [0, 1, 2].map(i => (lo[i] + hi[i]) / 2);
+  ext = Math.max(...[0, 1, 2].map(i => hi[i] - lo[i]));
+  drawPC(); requestAnimationFrame(spin);
+}).catch(() => { pc.closest(".pcbox").style.display = "none"; });
+}
+</script>
+</body>
+</html>
